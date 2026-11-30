@@ -8,8 +8,8 @@ info:
       name: SMS API
 
 spring:
-  profiles:
-    active: dev
+  # profiles:
+  #   active: local
   main:
     allow-bean-definition-overriding: true
   application:
