@@ -5,8 +5,8 @@ import com.yxldev.apidev.web.filter.ClientCertificateFilter;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
-import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
 // import org.springframework.core.env.Environment;
 import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -30,8 +30,8 @@ import java.util.stream.Collectors;
 
 import static com.yxldev.apidev.util.AppConstants.Regex.CN_CERTIFICATE_PRINCIPAL;
 
-@Slf4j 
-@ConfigurationProperties
+@Slf4j
+@Configuration
 @RequiredArgsConstructor
 public class SecurityConfig {
     private static final String ADMIN = "ADMIN";

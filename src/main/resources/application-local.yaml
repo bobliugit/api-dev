@@ -1,4 +1,6 @@
-
+spring:
+  profiles:
+    active: local
 app:
   enabled-trusted-users: false
   trusted-common-names: yxldev.com

@@ -8,10 +8,13 @@ info:
       name: SMS API
 
 spring:
-  # main:
-  #   allow-bean-definition-overriding: true
+  profiles:
+    active: dev
+  main:
+    allow-bean-definition-overriding: true
   application:
     name: apidev
+  
 
 app:
   enabled-trusted-users: false
