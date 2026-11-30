@@ -26,9 +26,6 @@ public class ApplicationProperties {
     private final List<String> requestInfoCollectionUriPaths;
 
     @NotNull
-    private final String actuatorBasePath;
-
-    @NotNull
     private final ApiInfo apiInfo;
 
     @NotNull

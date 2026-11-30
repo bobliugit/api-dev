@@ -16,22 +16,21 @@ spring:
 app:
   enabled-trusted-users: false
   trusted-common-names: 
-    - apigee.net
+    - yxldev.com
   request-info-collection-uri-paths: 
-    - /yxldev/
-  actuator-base-path: ${management.endpoints.web.base-path}
+    - /yxldev/*
   api-info:
     title: YuXuan Liu API SMS app
     description: 'API SMS service for demo'
     contact-url: 'TBD'
-    license-name: ${info.app.department.name}
+    license-name: yxldev
     version: 1.0.0
     servers:
-      - name: google
-        url: https://google.com
+      - name: DEV
+        url: http://localhost:8080
   system-admin:
-    username: ${SYSTEM_USER_NAME}
-    password: ${SYSTEM_USER_PASSWORD}
+    username: "admin"
+    password: "$2a$10$HIcK.ZXRydqZJxAinCtSJunky"
   proxy:
     nonProxyHosts: localHost|127.0.0.1
     host: xxx.xxx.com
@@ -44,7 +43,7 @@ app:
 
 api:
   gateway-properties:
-    server-url: https://google.com
+    server-url: https://yxldev.com
     decode-max-memory-size: 16
   cisco:
     log-enabled: false

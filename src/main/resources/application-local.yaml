@@ -1,9 +1,15 @@
 
 app:
   enabled-trusted-users: false
+  trusted-common-names: yxldev.com
+  request-info-collection-uri-paths: /yxldev/*
   system-admin:
-    username: ${SYSTEM_USER_NAME}
-    password: ${SYSTEM_USER_PASSWORD}
+    username: "admin"
+    password: "$2a$10$HIcK.ZXRydqZJxAinCtSJunky"
+  api-info:
+    servers:
+      - name: DEV
+        url: http://localhost:8080
   proxy:
     nonProxyHosts: localHost|127.0.0.1
     host: xxx.xxx.com

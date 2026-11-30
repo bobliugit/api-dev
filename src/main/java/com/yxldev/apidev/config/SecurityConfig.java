@@ -81,24 +81,26 @@ public class SecurityConfig {
             .cors(cors-> cors.configurationSource(corsConfigurationSource()))
             .sessionManagement(sesn->sesn.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .csrf(AbstractHttpConfigurer::disable)
-            .addFilterBefore(new ClientCertificateFilter(), X509AuthenticationFilter.class)
-                .x509(x509->x509.subjectPrincipalRegex(CN_CERTIFICATE_PRINCIPAL))
-                .authorizeHttpRequests(auth -> {
-                    final var anyUriUnderRoot = auth.requestMatchers(BASE_URI_PATH);
-                    log.info("anyUriUnderRoot: {}", anyUriUnderRoot);
-                    // if(Arrays.stream(environment.getActiveProfiles()).anyMatch(prof -> Set.of(LOCAL, DEV).contains(prof.toLowerCase()))){
-                    //     log.debug("** SecurityConfig: Enabling all requests for local/dev environment. Active Enrironment Profiles: {}", Arrays.toString(environment.getActiveProfiles()));
-                    if(appProperties.isEnabledTrustedUsers()){
-                        log.debug("** SecurityConfig: Enabling all requests for Dev/Test");
-                        anyUriUnderRoot.permitAll();
-                    }else{
-                        anyUriUnderRoot.hasRole(USER);
-                    }
-                    auth.requestMatchers(PASS_THROUGH_URIS).permitAll();
-                }
-            )
             .httpBasic(Customizer.withDefaults())
             .build();
+            // .addFilterBefore(new ClientCertificateFilter(), X509AuthenticationFilter.class)
+            //     .x509(x509->x509.subjectPrincipalRegex(CN_CERTIFICATE_PRINCIPAL))
+            //     .authorizeHttpRequests(auth -> {
+            //         final var anyUriUnderRoot = auth.requestMatchers(BASE_URI_PATH);
+            //         log.info("anyUriUnderRoot: {}", anyUriUnderRoot);
+            //         // if(Arrays.stream(environment.getActiveProfiles()).anyMatch(prof -> Set.of(LOCAL, DEV).contains(prof.toLowerCase()))){
+            //         //     log.debug("** SecurityConfig: Enabling all requests for local/dev environment. Active Enrironment Profiles: {}", Arrays.toString(environment.getActiveProfiles()));
+            //         if(appProperties.isEnabledTrustedUsers()){
+            //             log.debug("** SecurityConfig: Enabling all requests for Dev/Test");
+            //             anyUriUnderRoot.permitAll();
+            //         }else{
+            //             anyUriUnderRoot.hasRole(USER);
+            //         }
+            //         auth.requestMatchers(PASS_THROUGH_URIS).permitAll();
+            //     }
+            // )
+            // .httpBasic(Customizer.withDefaults())
+            // .build();
 
     }
 
