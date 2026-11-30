@@ -1,0 +1,43 @@
+
+app:
+  enabled-trusted-users: false
+  system-admin:
+    username: ${SYSTEM_USER_NAME}
+    password: ${SYSTEM_USER_PASSWORD}
+  proxy:
+    nonProxyHosts: localHost|127.0.0.1
+    host: xxx.xxx.com
+    port: 8080
+    user: xxxxxx
+    userDomain: xxx
+    password: xxx
+  
+server:
+  port: 8080
+
+api:
+  gateway-properties:
+    server-url: https://google.com/
+    decode-max-memory-size: 16
+  cisco:
+    log-enabled: false
+    sms-service:
+      path: yxl-dev/cisco-WebexConnect/v1/test/events/event-id
+      # path: yxl-dev/cisco-WebexConnect/v1/%s/events/event-id
+      from-number: "198899898"
+
+oauth:
+  jwt-properties:
+    algorithm: HS256
+    type: jwt
+    credential-map:
+      sms-service:
+        client-id: CISCO_CLIENT_ID
+        client-secret: CISCO_CLIENT_SECRET
+    duration: 1500
+
+
+logging:
+  level:
+    httpClientLogger: DEBUG
+    com.yxldev.apisms: DEBUG
