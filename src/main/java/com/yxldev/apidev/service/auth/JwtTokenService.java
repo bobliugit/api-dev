@@ -2,7 +2,6 @@ package com.yxldev.apidev.service.auth;
 
 import com.yxldev.apidev.config.properties.AuthProperties;
 import com.yxldev.apidev.config.properties.JwtProperties;
-import com.yxldev.apidev.exception.InvalidInputException;
 import com.yxldev.apidev.model.token.AccessTokenInfo;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -41,7 +40,7 @@ public class JwtTokenService implements TokenService {
                 .compact();
         }catch(Exception ex){
             log.error("Error generating JWT token for serviceType [{}]: {}", serviceType, ex.getMessage(), ex);
-            throw new InvalidInputException("Error generating JWT token for serviceType [" + serviceType + "]: " + ex.getMessage(), ex);
+            return String.format("Error generating JWT token for serviceType [%s]: %s", serviceType, ex.getMessage());
         }
     }
 

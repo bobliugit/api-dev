@@ -1,0 +1,83 @@
+info:
+  app:
+    name: ${spring.application.name}
+    api:
+      version: ${app.api-info.version}
+      docs: 'https://xxx/xx/x'
+    department:
+      name: SMS API
+
+# spring:
+#   profiles:
+#     active: dev
+#   main:
+#     allow-bean-definition-overriding: true
+#   application:
+#     name: apidev
+  
+
+app:
+  enabled-trusted-users: false
+  trusted-common-names: yxldev.com
+  request-info-collection-uri-paths: /yxldev/*
+  api-info:
+    title: YuXuan Liu API SMS app
+    description: 'API SMS service for demo'
+    contact-url: 'TBD'
+    license-name: yxldev
+    version: 1.0.0
+    servers:
+      - name: DEV
+        url: http://localhost:8080
+  system-admin:
+    username: "admin"
+    password: "$2a$10$HIcK.ZXRydqZJxAinCtSJunky"
+  proxy:
+    nonProxyHosts: localHost|127.0.0.1
+    host: xxx.xxx.com
+    port: 8080
+    user: xxxxxx
+    userDomain: xxx
+    password: xxx
+  
+server:
+  port: 8080
+
+api:
+  gateway-properties:
+    server-url: http://localhost:8080
+    # server-url: https://yxldev.com
+    decode-max-memory-size: 16
+  cisco:
+    log-enabled: false
+    sms-service:
+      path: yxl-dev/cisco-WebexConnect/v1/test/events/event-id
+      # path: yxl-dev/cisco-WebexConnect/v1/%s/events/event-id
+      from-number: "198899898"
+  retry:
+      jitter-factor: 0.75
+      max-attempt: 3
+      min-interval: 350ms
+      timeout: 60s
+  canada-area-codes: 204,226,236,249,250,289,306
+
+oauth:
+  jwt-properties:
+    algorithm: HS256
+    type: jwt
+    credential-map:
+      sms-service:
+        client-id: CISCO_CLIENT_ID
+        client-secret: CISCO_CLIENT_SECRET
+    duration: 1500
+  retry:
+    jitter-factor: 0.75
+    max-attempt: 3
+    min-interval: 350ms
+    timeout: 60s
+
+
+logging:
+  level:
+    httpClientLogger: INFO
+    com.yxldev.apisms: INFO
