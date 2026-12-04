@@ -27,7 +27,7 @@
 
     <springProfile name="DEV | local">
         <logger name="com.yxldev.apidev" level="${LOGBACK_LOGLEVEL:-DEBUG}" />
-        <logger name="org.springframework.boot.autoconfigure.logging" level="DEBUG" />
+        <logger name="org.springframework.boot.autoconfigure.logging" level="INFO" />
     </springProfile>
 
     <springProfile name="QAT | UAT">

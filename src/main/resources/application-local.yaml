@@ -47,5 +47,5 @@ oauth:
 
 logging:
   level:
-    httpClientLogger: DEBUG
-    com.yxldev.apisms: DEBUG
+    httpClientLogger: INFO
+    com.yxldev.apisms: INFO
