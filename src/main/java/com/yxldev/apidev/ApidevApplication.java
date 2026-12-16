@@ -7,7 +7,7 @@ import org.springframework.boot.context.properties.EnableConfigurationProperties
 
 import com.yxldev.apidev.config.properties.ApplicationProperties;
 
-@SpringBootApplication
+@SpringBootApplication(scanBasePackages = {"com.yxldev.apidev"})
 @EnableConfigurationProperties
 @ConfigurationPropertiesScan(basePackageClasses = ApplicationProperties.class)
 public class ApidevApplication {

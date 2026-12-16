@@ -33,7 +33,6 @@ import static com.yxldev.apidev.util.AppConstants.HttpHeaderVars.APP_CODE;
 @Slf4j
 @Validated
 @RestController
-@RequestMapping ("/yxldev")
 @RequiredArgsConstructor
 public class JwtTokenController {
 
@@ -52,7 +51,7 @@ public class JwtTokenController {
                 content=@Content(mediaType = APPLICATION_JSON_VALUE, schema=@Schema(implementation = AccessTokenInfo.class),
                     examples = @ExampleObject(value="{\"id\":\"1234-5678-0012\",\"status\":\"error\",\"response\":{\"message\":\"Internal server error\"}}"))),
     })
-    @PostMapping(value="/mfa/v1/jwt-token-service")
+    @PostMapping(value="/yxldev/mfa/v1/jwt-token-service")
     public ResponseEntity<AccessTokenInfo> generateJwtToken(@RequestHeader(APP_CODE)
                                                             @NotBlank(message="Exception at [App-Code]: must not be blank")
                                                             @Pattern(regexp=ALNUM_HYPHEN_UNDERSCORE, message="Exception at [App-Code]: Invalid value [${validatedValue}]") String appCode,
@@ -61,9 +60,9 @@ public class JwtTokenController {
         return ResponseEntity.ok(authService.getToken(JWT_TOKEN_KEY, apiInput.getServiceType()));
     }
 
-    @PostMapping(value="/mfa/v1/test")
+    @PostMapping(value="/yxldev/mfa/v1/test")
     public ResponseEntity<String> testApi(@RequestBody AuthRequestDto apiInput){
         log.info("Request success: {}", apiInput);
-        return ResponseEntity.ok(apiInput.getServiceType());
+        return ResponseEntity.ok(authService.getToken(JWT_TOKEN_KEY, apiInput.getServiceType()).getAccessToken());
     }
 }

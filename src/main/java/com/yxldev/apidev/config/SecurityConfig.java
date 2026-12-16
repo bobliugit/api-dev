@@ -13,14 +13,9 @@ public class SecurityConfig {
 
     @Bean
     SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-        http
-            // Disable CSRF so POST, PUT, and DELETE requests work without tokens
+        return http
             .csrf(AbstractHttpConfigurer::disable)
-            // Allow every request without authentication
-            .authorizeHttpRequests(auth -> auth
-                .anyRequest().permitAll()
-            );
-
-        return http.build();
+            .authorizeHttpRequests(auth -> auth.anyRequest().permitAll())
+            .build();
     }
 }
