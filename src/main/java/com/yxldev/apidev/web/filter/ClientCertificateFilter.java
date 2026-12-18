@@ -39,6 +39,8 @@ public class ClientCertificateFilter extends OncePerRequestFilter {
             }
         }
         
+        filterChain.doFilter(httpRequest, httpResponse);   // ← add this line
+
     }
 
     private X509Certificate extractClientCertificate(HttpServletRequest httpRequest){

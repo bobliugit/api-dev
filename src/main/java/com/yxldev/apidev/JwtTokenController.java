@@ -32,7 +32,7 @@ import static com.yxldev.apidev.util.AppConstants.HttpHeaderVars.APP_CODE;
 
 import com.yxldev.apidev.model.api.input.DummyRequestDto;
 import com.yxldev.apidev.model.api.response.DummyResponseDto;
-
+ 
 
 @Slf4j
 @Validated
@@ -40,6 +40,7 @@ import com.yxldev.apidev.model.api.response.DummyResponseDto;
 // @RequestMapping ("/yxldev") 
 @RequiredArgsConstructor
 public class JwtTokenController {
+//inject ApiAuthService into JWTtoken
 
  // Spring injects this service for us (via Lombok's @RequiredArgsConstructor); it creates the tokens.
     private final ApiAuthService authService;
@@ -69,7 +70,7 @@ public class JwtTokenController {
     })
 
     // ---- Endpoint 1: get a JWT token ----
-    @PostMapping(value="/mfa/v1/jwt-token-service")                       // answers POST requests to this URL
+    @PostMapping(value="/yxldev/mfa/v1/jwt-token-service")                  // answers POST requests to this URL
     public ResponseEntity<AccessTokenInfo> generateJwtToken(              // returns an HTTP response whose body is an AccessTokenInfo
             @RequestHeader(APP_CODE)                                      // reads the header whose name is stored in APP_CODE
             @NotBlank(message="Exception at [App-Code]: must not be blank") // header can't be empty or missing

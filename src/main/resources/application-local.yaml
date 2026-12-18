@@ -40,8 +40,8 @@ oauth:
     type: jwt
     credential-map:
       sms-service:
-        client-id: CISCO_CLIENT_ID
-        client-secret: CISCO_CLIENT_SECRET
+        client-id: cc5ec9a4-dfc3-42d9-996b-b0379834fb3b-6df728=
+        client-secret: b20772340d645fec38ae4fe6bb7cfc0c106efdf7ea58493ee673c4bef11f5aa2
     duration: 1500
 
 
