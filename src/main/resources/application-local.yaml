@@ -5,6 +5,15 @@
 # application-env.yml
 # application-local.yml 
 
+spring:
+  mongodb:
+    ssl.enabled: true
+    uri: mongodb+srv://blDevUser:VI2QVzZUizTTvxbV@lbdev.ynwasv6.mongodb.net/api_record?connectionTimeoutMS=30000
+  data:
+    mongodb:
+      auto-index-creation: true
+
+
 app:
   enabled-trusted-users: false
   trusted-common-names: yxldev.com

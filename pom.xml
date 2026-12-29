@@ -14,18 +14,6 @@
 	<name>apidev</name>
 	<description>Demo project for Spring Boot</description>
 	<url/>
-	<!-- <licenses>
-		<license/>
-	</licenses>
-	<developers>
-		<developer/>
-	</developers> -->
-	<!-- <scm>
-		<url>https://github.com/yxliudev/api.git</url>
-		<connection>scm:git:https://github.com/yxliudev/apidev.git</connection>
-		<developerConnection>scm:git:https://github.com/yxliudev/apidev.git</developerConnection>
-		<tag>HEAD</tag>
-	</scm> -->
 	<properties>
 		<java.version>21</java.version>
 		<spring-framework.version>7.1.0</spring-framework.version>
@@ -34,17 +22,19 @@
 		<jackson-bom.version>3.2.4</jackson-bom.version>
 		<jackson-2-bom.version>2.22.4</jackson-2-bom.version>
 		<logback.version>1.6.8</logback.version>
+		<mongodb.version>5.15.0</mongodb.version>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-
 		<!-- <maven.compiler.proc>full</maven.compiler.proc> -->
 	</properties>
 	<dependencies>
-
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-data-mongodb</artifactId>
+		</dependency>
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-actuator</artifactId>
 		</dependency>
-
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter</artifactId>

@@ -45,9 +45,5 @@ public class JwtTokenController {
         return ResponseEntity.ok(AccessTokenInfo.builder().tokenType("test").build());
     }
 
-    @PostMapping(value="/yxldev/mfa/v1/test")
-    public ResponseEntity<String> testApi(@RequestBody AuthRequestDto apiInput){
-        log.info("Request success: {}", apiInput);
-        return ResponseEntity.ok("test api success");
-    }
+    
 }
