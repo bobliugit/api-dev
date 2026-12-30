@@ -1,4 +1,4 @@
-package com.yxldev.apidev.service;
+package com.yxldev.apidev.service.auth;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

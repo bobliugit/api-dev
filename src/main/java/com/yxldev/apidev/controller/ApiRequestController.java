@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.yxldev.apidev.document.ApiRecord;
 import com.yxldev.apidev.model.api.input.ApiRecordDto;
-import com.yxldev.apidev.service.RecordPersistenceService;
+import com.yxldev.apidev.service.auth.RecordPersistenceService;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
