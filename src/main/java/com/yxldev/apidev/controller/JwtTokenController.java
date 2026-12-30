@@ -1,4 +1,4 @@
-package com.yxldev.apidev;
+package com.yxldev.apidev.controller;
 
 import static com.yxldev.apidev.util.AppConstants.Regex.ALNUM_HYPHEN_UNDERSCORE;
 import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
